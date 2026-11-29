@@ -15,7 +15,7 @@ draft: false
 
 こんにちはトラマトです。
 
-[1日目](https://toramutton.me/blog/what-is-arch/)と[4日目](TODO)の記事でArch Linuxやデュアルブートへの愛を散々語ってきましたが、文字だけ読まされても
+[1日目](https://toramutton.me/blog/what-is-arch/)と[4日目](https://qiita.com/ToraMutton/items/ddf71631d6f70a71d1d6)の記事でArch Linuxやデュアルブートへの愛を散々語ってきましたが、文字だけ読まされても
 
 **「で、お前は普段どんな環境なの？？？？？」**
 

@@ -81,7 +81,7 @@ export const advent2026: AdventCalendar = {
       memo: "Windows 11とArch Linuxをデュアルブートする生活とは",
       link: {
         type: "qiita",
-        url: "",
+        url: "https://qiita.com/ToraMutton/items/ddf71631d6f70a71d1d6",
         title: "Windows 11とArch Linuxをデュアルブートする生活とは",
       },
     },
