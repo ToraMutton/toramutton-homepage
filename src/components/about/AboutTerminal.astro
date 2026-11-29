@@ -1,23 +1,35 @@
 ---
-// /about ヒーローのミニターミナル(Hyprland 風のすりガラス)。動きは src/scripts/terminal.ts、コマンドは src/data/terminal.ts。
+// /about ヒーローのミニターミナル(Hyprland 風のすりガラス)。
+// 動きは src/scripts/terminal/、ネタの文言は src/data/terminal.ts。
 //
 // 最初から「> fastfetch」の実行結果が出ていて、その下の入力欄に実際にコマンドを打てる。
-//   左(スマホでは上): アバターの ASCII アート(src/data/asciiAvatar.ts)
+//   左(スマホでは上): アイコンの顔の ASCII アート(src/data/asciiAvatar.ts。npm run ascii で作る)
 //   右(スマホでは下): 縦を抑えるため 6 項目だけ(Name / Univ / MBTI / Birthday / Age / UUID)
+//
+// ターミナルで見られるサイトの情報(作品・記事・経歴など)は、ここで本体のデータから集めて
+// JSON でページに埋め込む。works.ts などは画像やアイコンを読み込むので、ブラウザ側で直接は読めないため。
+//
+// スマホ(指の端末)では文字を打たない。画面の高さを固定して、下のボタンと出力の中の名前を押して操作する。
 //
 // すりガラスの調整
 //   --term-blur      … ぼかしの強さ。重いときは data-glass="off" で半透明だけの見た目になる
 //   --term-alpha     … 背景の濃さ(すりガラスのとき)
 //   --term-alpha-off … 背景の濃さ(半透明だけのとき。ぼかさない分、文字が読めるよう濃いめ)
-//   非力な端末では、scripts/terminal.ts が自動で data-glass="off" にする(?glass=on / off で強制もできる)
+//   非力な端末では、scripts/terminal/index.ts が自動で data-glass="off" にする(?glass=on / off で強制もできる)
 //
 // AA の大きさ: 等幅フォントの字の幅は 0.6em なので、64 列の AA の幅は 38.4em。--aa-w から font-size を逆算している。
 // 行の高さは字の幅の 2 倍(1.2em)にして、元の画像の縦横比を保つ。
 import { Brain, Cake, Check, Copy, Fingerprint, GraduationCap, Hourglass, User } from "lucide-astro";
 import { asciiAvatar } from "../../data/asciiAvatar";
-import { PROFILE } from "../../data/about";
+import { ENV_BLOCKS, FEATURED_SKILLS, INTERESTS, PROFILE, QUALIFICATIONS, TIMELINE } from "../../data/about";
+import { socials, uptimes } from "../../data/home";
+import links from "../../data/links.json";
+import { works } from "../../data/works";
+import type { TermData } from "../../scripts/terminal/types";
 import { ageOn, dotDate } from "../../utils/age";
 import { todayJST } from "../../utils/countdown";
+import { getExternalPosts } from "../../utils/feeds";
+import { getVisiblePosts } from "../../utils/post";
 
 const rows = [
     { icon: User, key: "Name", value: `${PROFILE.kana} / ${PROFILE.kanji} / ${PROFILE.handle}` },
@@ -28,6 +40,59 @@ const rows = [
     { icon: Hourglass, key: "Age", value: String(ageOn(PROFILE.birthday, todayJST())), age: true },
     { icon: Fingerprint, key: "UUID", value: PROFILE.uuid, copy: true },
 ];
+
+// スマホの下に並べるボタン。ほかのコマンドは、出力の中の名前を押して辿る
+const keys = ["ls", "fastfetch", "music", "help"];
+
+// ---- ターミナルに渡すサイトの情報 ----
+const ymd = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+});
+const posts = [
+    ...(await getVisiblePosts()).map((p) => ({
+        title: p.data.title,
+        url: `/blog/${p.id}/`,
+        date: p.data.pubDate,
+        source: "local",
+    })),
+    ...(await getExternalPosts()).map((p) => ({ title: p.title, url: p.url, date: p.date, source: p.source as string })),
+]
+    .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+    .map((p) => ({ ...p, date: ymd.format(p.date) }));
+
+/** 作品のファイル名。英語の名前はそのまま小文字に、日本語の名前は URL の末尾から作る */
+const slugOf = (w: (typeof works)[number]) =>
+    /^[\x20-\x7e]+$/.test(w.name)
+        ? w.name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+        : (w.url || w.github || w.name).replace(/\/+$/, "").split("/").pop()!.toLowerCase();
+
+const termData: TermData = {
+    profile: { ...PROFILE },
+    skills: FEATURED_SKILLS.map((s) => s.name),
+    interests: INTERESTS,
+    certs: QUALIFICATIONS.map((q) => ({ name: q.name, date: q.date })),
+    timeline: TIMELINE.map((t) => ({ date: t.date, desc: t.desc })),
+    env: ENV_BLOCKS.map((b) => ({ section: b.section, meta: b.meta, rows: b.rows, link: b.link && { href: b.link.href, tag: b.link.tag } })),
+    works: works.map((w) => ({
+        slug: slugOf(w),
+        name: w.name,
+        year: w.year,
+        status: w.status,
+        tags: w.tags,
+        description: w.description,
+        url: w.url || undefined,
+        github: w.github || undefined,
+    })),
+    posts,
+    links: links.map((l) => ({ name: l.name, url: l.url })),
+    socials: socials.map((s) => ({ name: s.name, url: s.url })),
+    uptimes: uptimes.map((u) => ({ label: u.label, since: u.since })),
+};
+// 文字列の中に閉じタグがあっても埋め込みが途切れないよう、< を逃がしておく
+const termJson = JSON.stringify(termData).replace(/</g, "\\u003c");
 ---
 
 <section class="term" aria-label="ミニターミナル" data-term data-glass="on">
@@ -78,7 +143,7 @@ const rows = [
         </div>
 
         <form class="term-form" data-term-form>
-            <label class="term-prompt" for="term-input">&gt;</label>
+            <label class="term-prompt" for="term-input"><span class="term-path" data-term-path></span>&gt;</label>
             <input
                 id="term-input"
                 type="text"
@@ -91,10 +156,17 @@ const rows = [
             />
         </form>
     </div>
+
+    <!-- スマホ(指の端末)だけに出すボタン。押しても指の下で動かないよう、ターミナルの下端に固定 -->
+    <div class="term-keys" data-term-keys>
+        {keys.map((k) => <button type="button" class="term-key" data-run={k}>{k}</button>)}
+    </div>
+
+    <script type="application/json" is:inline data-term-data set:html={termJson} />
 </section>
 
 <script>
-    import { mountTerminal } from "../../scripts/terminal";
+    import { mountTerminal } from "../../scripts/terminal/index";
 
     let destroy: (() => void) | null = null;
 
@@ -159,6 +231,8 @@ const rows = [
     .term-body :global(.term-line) {
         margin: 0;
         line-height: 1.65;
+        /* 桁をそろえた出力(uptime・ping など)の空白を詰めない */
+        white-space: pre-wrap;
         overflow-wrap: anywhere;
     }
 
@@ -322,8 +396,233 @@ const rows = [
         font-weight: 700;
         color: var(--accent);
     }
+    /* ---- コマンドの出力(src/scripts/terminal/ が足すもの) ---- */
+    .term-body :global(.term-dim),
+    .term-body :global(.term-err) {
+        color: var(--text-muted);
+    }
+    .term-body :global(.term-strong) {
+        font-weight: 700;
+    }
+    .term-body :global(.term-accent),
+    .term-body :global(.term-hash),
+    .term-body :global(.term-path) {
+        color: var(--accent);
+    }
+    .term-body :global(.term-path) {
+        opacity: 0.75;
+    }
+
+    /* 押すとコマンドになる名前 */
+    .term :global(.term-run) {
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        color: var(--accent);
+        text-align: left;
+        cursor: pointer;
+        /* ダブルタップの拡大待ちをなくす(縦横のスクロールはそのまま) */
+        touch-action: manipulation;
+    }
+    .term :global(.term-run:hover),
+    .term :global(.term-run:focus-visible),
+    .term-body :global(.term-link:hover) {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+    .term-body :global(.term-dir) {
+        font-weight: 700;
+    }
+    .term-body :global(.term-link) {
+        color: var(--text);
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+        text-underline-offset: 0.2em;
+    }
+
+    /* 一覧 */
+    .term-body :global(.term-list) {
+        display: grid;
+        margin: 0.1rem 0;
+        line-height: 1.65;
+    }
+    .term-body :global(.term-list.is-grid) {
+        grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+        column-gap: 1.2rem;
+    }
+    .term-body :global(.term-item) {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        white-space: pre;
+        text-overflow: ellipsis;
+    }
+    .term-body :global(.term-pager) {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin: 0.35rem 0 0;
+    }
+    .term-body :global(.term-page-n) {
+        color: var(--text-muted);
+    }
+
+    /* 項目名と値 */
+    .term-body :global(.term-kv) {
+        display: grid;
+        gap: 0.15rem;
+        margin: 0.1rem 0;
+        line-height: 1.65;
+    }
+    .term-body :global(.term-kv > div) {
+        display: grid;
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+        gap: 0.6rem;
+    }
+    .term-body :global(.term-kv dt) {
+        color: var(--accent);
+        font-weight: 700;
+    }
+    .term-body :global(.term-kv dd) {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .term-body :global(.term-help-cmds) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+    }
+
+    /* アスキーアート(top・sl など)。全角の文字は 2 文字ぶんの幅にそろえる */
+    .term-body :global(.term-art),
+    .term-body :global(.term-pre) {
+        margin: 0.1rem 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        line-height: 1.25;
+        white-space: pre;
+        overflow: hidden;
+    }
+    /* JetBrains Mono の合字(=== や -> がつながる)を切る。アスキーアートの形が崩れるため */
+    .aa,
+    .term-body :global(.term-art),
+    .term-body :global(.term-pre) {
+        font-variant-ligatures: none;
+        font-feature-settings:
+            "liga" 0,
+            "calt" 0;
+    }
+    .term-body :global(.term-art .w2) {
+        display: inline-block;
+        width: 1.2em;
+        text-align: center;
+    }
+
+    /* 動くネタの舞台 */
+    .term-body :global(.term-anim) {
+        position: relative;
+        overflow: hidden;
+        margin: 0.2rem 0;
+    }
+    .term-body :global(.term-sl .term-art) {
+        position: absolute;
+        top: 0;
+        left: 0;
+        margin: 0;
+        overflow: visible;
+        will-change: transform;
+    }
+    .term-body :global(.term-matrix) {
+        height: 14rem;
+    }
+    .term-body :global(.term-matrix canvas) {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* UUID(profile)。押すとコピー */
+    .term-body :global(.term-copy) {
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        font-size: 0.7rem;
+        color: inherit;
+        text-align: left;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+    .term-body :global(.term-copy:hover),
+    .term-body :global(.term-copy.is-copied) {
+        color: var(--accent);
+    }
+    .term-body :global(.term-copy.is-copied)::after {
+        content: "  copied";
+    }
+
+    /* 押せるボタン(スマホの下のボタン、y / N) */
+    .term :global(.term-key),
+    .term-body :global(.term-page) {
+        min-height: 2rem;
+        padding: 0.25rem 0.9rem;
+        border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--text) 5%, transparent);
+        font: inherit;
+        color: var(--text);
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+            border-color 0.2s ease,
+            color 0.2s ease;
+    }
+    .term :global(.term-key:hover),
+    .term-body :global(.term-page:hover) {
+        border-color: var(--accent);
+        color: var(--accent);
+        text-decoration: none;
+    }
+    .term :global(.term-key:disabled),
+    .term-body :global(.term-page:disabled) {
+        opacity: 0.35;
+        cursor: default;
+    }
+
+    /* 動いている間は入力欄を隠す(本物と同じく、終わるまでプロンプトは出ない) */
+    .term.is-busy .term-form {
+        visibility: hidden;
+    }
+
+    /* fork 爆弾で震える */
+    .term:global(.is-shaking) {
+        animation: term-shake 0.09s linear infinite;
+    }
+    @keyframes term-shake {
+        0% {
+            translate: 0 0;
+        }
+        25% {
+            translate: 1.5px -1px;
+        }
+        50% {
+            translate: -1px 1.5px;
+        }
+        75% {
+            translate: -1.5px -1px;
+        }
+    }
     .term-body :global(.term-music-meta) {
         color: var(--text-muted);
+    }
+
+    /* ---- スマホの下のボタン(指の端末だけ出す) ---- */
+    .term-keys {
+        display: none;
     }
 
     /* ---- 入力欄 ---- */
@@ -384,28 +683,63 @@ const rows = [
         }
     }
 
-    /* 縦が短いスマホは、下の SNS アイコンに被らないようアスキーアートを縮める(さらに短ければ出さない) */
-    @media (max-width: 768px) {
-        .aa {
-            font-size: calc(min(var(--aa-w), 100svh - 41rem) / 38.4);
-        }
-    }
-    @media (max-width: 768px) and (max-height: 750px) {
+    /* 縦が短いスマホは、AA を出さない(プロフィールを優先する) */
+    @media (max-width: 768px) and (max-height: 700px) {
         .aa {
             display: none;
         }
     }
 
-    /* 指の端末ではコマンド入力をやめる(キーボードが出入りして画面がずれるため)。
-       内部スクロールもなくして、スワイプはページのスクロールに使う */
+    /* 指の端末: 文字は打たない(キーボードが出入りして画面がずれるため)。
+       高さを固定して、中はスクロールさせない。最新の結果だけを出し、下のボタンと出力の中の名前で操作する。
+       スマホ幅では、高さは AboutHero.astro が SNS アイコンの上までに決める */
     @media (hover: none) and (pointer: coarse) {
+        .term {
+            display: flex;
+            flex-direction: column;
+            height: clamp(20rem, 58lvh, 34rem);
+        }
         .term-form {
             display: none;
         }
         .term-body {
+            flex: 1;
+            min-height: 0;
             max-height: none;
-            overflow: visible;
+            overflow: hidden;
             cursor: auto;
+        }
+        .term-keys {
+            display: flex;
+            flex: none;
+            gap: 0.5rem;
+            padding: 0.6rem 1.15rem 0.8rem;
+            border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+        }
+        .term-key {
+            flex: 1;
+            min-height: 2.4rem;
+            padding: 0.25rem 0.4rem;
+        }
+        /* 一覧の 1 行を、指で押しやすい高さにする */
+        .term-body :global(.term-item) {
+            display: flex;
+            align-items: center;
+            min-height: 2rem;
+        }
+        .term-body :global(.term-item > .term-run),
+        .term-body :global(.term-item > .term-link) {
+            flex: 1;
+            min-width: 0;
+            align-self: stretch;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .term-body :global(.term-list.is-grid) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .term-body :global(.term-note) {
+            flex: none;
         }
     }
 

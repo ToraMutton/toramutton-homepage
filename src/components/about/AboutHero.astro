@@ -312,4 +312,17 @@ import AboutTerminal from "./AboutTerminal.astro";
             right: 1.5rem;
         }
     }
+
+    /* スマホ(指): ターミナルの高さを、下の SNS アイコン(SocialDock: 下から 6.5rem、高さ 40px)の上までにする。
+       ターミナルの中はスクロールしないので、画面の高さに合わせて場所を決めておく */
+    @media (max-width: 768px) and (hover: none) and (pointer: coarse) {
+        .hero-left {
+            bottom: calc(6.5rem + 40px + 1.25rem + var(--toolbar, 0px));
+        }
+        .hero-left > :global([data-term]) {
+            flex: 1;
+            min-height: 0;
+            height: auto;
+        }
+    }
 </style>
