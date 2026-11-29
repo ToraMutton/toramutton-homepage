@@ -213,7 +213,7 @@ pre>code {
     border: none;
 }
 
-/* 横スクロールバー: 細く・角丸 4px・hover でシアン(カードの hover 語彙)。
+/* 横スクロールバー: 細く・角丸 4px・hover でアクセント色(カードの hover 語彙)。
    コードブロック(Shiki)はテーマに関係なく背景が暗いので色は固定。
    scrollbar-color … Firefox / Chrome 121+、::-webkit-scrollbar … Safari 向け */
 pre {
@@ -222,7 +222,7 @@ pre {
 }
 
 pre:hover {
-    scrollbar-color: #22d3ee transparent;
+    scrollbar-color: #7ab9c6 transparent;
 }
 
 pre::-webkit-scrollbar {
@@ -239,16 +239,7 @@ pre::-webkit-scrollbar-thumb {
 }
 
 pre:hover::-webkit-scrollbar-thumb {
-    background: #22d3ee;
-}
-
-blockquote {
-    border-left: 4px solid var(--accent);
-    background: rgba(14, 165, 233, 0.1);
-    margin: 1.5rem 0;
-    padding: 1rem 1.5rem;
-    border-radius: 0 var(--radius) var(--radius) 0;
-    color: var(--text-muted);
+    background: #7ab9c6;
 }
 
 hr {
