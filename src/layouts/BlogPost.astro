@@ -435,6 +435,18 @@ const heroWidths = [
             border: 1px solid var(--border);
         }
 
+        /* 本文の画像は中央寄せにして、大きさも上限を決める(縦長のスクショが画面を埋めないように)。
+           width / height を auto に戻すのは、max-height で縮んだときに縦横比を崩さないため。
+           リンクカードの画像は独自のレイアウトがあるので外す */
+        .prose :global(.prose-content img:not(.rlc-image, .rlc-favicon)) {
+            display: block;
+            margin-inline: auto;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: min(75lvh, 600px);
+        }
+
         /* Markdown の画像直下の _注記_ を ImageCaption と同じ見た目にする */
         .prose :global(.prose-content p > img:first-child + em:last-child),
         .prose :global(.prose-content p:has(> img:only-child) + p > em:only-child) {
