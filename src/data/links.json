@@ -128,5 +128,10 @@
         "name": "まろん。",
         "url": "https://montblank.fun/",
         "icon": null
+    },
+    {
+        "name": "丼猫",
+        "url": "https://donneko.net/",
+        "icon": "/favicons/donneko.webp"
     }
 ]
