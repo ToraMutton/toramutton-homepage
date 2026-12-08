@@ -105,7 +105,7 @@ export const advent2026: AdventCalendar = {
       memo: "初心者を置いていかない技術記事の書き方",
       link: {
         type: "note",
-        url: "",
+        url: "https://note.com/toramutton/n/ne30a89f43f95",
         title: "初心者を置いていかない技術記事の書き方",
       },
     },
