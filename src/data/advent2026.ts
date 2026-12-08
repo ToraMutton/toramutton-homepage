@@ -114,7 +114,7 @@ export const advent2026: AdventCalendar = {
       memo: "技術触りたての昔の記事を、今の自分が添削してみる",
       link: {
         type: "note",
-        url: "",
+        url: "https://note.com/toramutton/n/nf238d43c0279",
         title: "技術触りたての昔の記事を、今の自分が添削してみる",
       },
     },
