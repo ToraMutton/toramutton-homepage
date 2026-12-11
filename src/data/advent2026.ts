@@ -141,7 +141,7 @@ export const advent2026: AdventCalendar = {
       memo: "Gitのコミットメッセージだけで一年を振り返れるのか",
       link: {
         type: "qiita",
-        url: "",
+        url: "https://qiita.com/ToraMutton/items/b2f686ab721dc494c039",
         title: "Gitのコミットメッセージだけで一年を振り返れるのか",
       },
     },
