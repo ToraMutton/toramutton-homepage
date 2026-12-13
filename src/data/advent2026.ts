@@ -155,7 +155,7 @@ export const advent2026: AdventCalendar = {
       memo: "ローカル記事・Zenn・note・Qiitaをどう使い分ける？",
       link: {
         type: "note",
-        url: "",
+        url: "https://note.com/toramutton/n/n305780aa0723",
         title: "ローカル記事・Zenn・note・Qiitaをどう使い分ける？",
       },
     },
