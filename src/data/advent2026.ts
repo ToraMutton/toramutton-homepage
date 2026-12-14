@@ -164,7 +164,7 @@ export const advent2026: AdventCalendar = {
       memo: "個人サイトを作ってもうすぐ1年なので全部紹介する",
       link: {
         type: "qiita",
-        url: "",
+        url: "https://qiita.com/ToraMutton/items/f50f25941c3107ff4007",
         title: "個人サイトを作ってもうすぐ1年なので全部紹介する",
       },
     },
