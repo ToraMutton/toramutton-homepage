@@ -138,5 +138,10 @@
         "name": "さどぱ",
         "url": "https://my-homepage.sadopa.workers.dev/",
         "icon": null
+    },
+    {
+        "name": "muni3team",
+        "url": "https://my-homepage-one-lyart.vercel.app/",
+        "icon": "/favicons/muni3team.webp"
     }
 ]
