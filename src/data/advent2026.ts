@@ -196,7 +196,7 @@ export const advent2026: AdventCalendar = {
       memo: "プログラミング未経験者が電通大で1年半過ごしてみて",
       link: {
         type: "note",
-        url: "",
+        url: "https://note.com/toramutton/n/nf3203b6a4404",
         title: "プログラミング未経験者が電通大で1年半過ごしてみて",
       },
     },
