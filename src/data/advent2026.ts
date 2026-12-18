@@ -187,7 +187,7 @@ export const advent2026: AdventCalendar = {
       memo: "2026年で私の開発環境から消えたもの・増えたもの",
       link: {
         type: "note",
-        url: "",
+        url: "https://note.com/toramutton/n/n602766475d90",
         title: "2026年で私の開発環境から消えたもの・増えたもの",
       },
     },
