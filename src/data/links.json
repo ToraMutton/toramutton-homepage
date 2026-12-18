@@ -133,5 +133,10 @@
         "name": "丼猫",
         "url": "https://donneko.net/",
         "icon": "/favicons/donneko.webp"
+    },
+    {
+        "name": "さどぱ",
+        "url": "https://my-homepage.sadopa.workers.dev/",
+        "icon": null
     }
 ]
