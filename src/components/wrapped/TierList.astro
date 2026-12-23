@@ -1,0 +1,67 @@
+---
+// Tier 表。順位は data/wrapped2026.ts。
+import { tiers } from "../../data/wrapped2026";
+---
+
+<dl class="tiers">
+    {
+        tiers.map((tier, i) => (
+            <div class="tier" style={`--strength: ${Math.max(0, 90 - i * 25)}%`}>
+                <dt class:list={{ top: i === 0, small: tier.rank.length > 1 }}>{tier.rank}</dt>
+                <dd>
+                    {tier.items.map((item) => (
+                        <span class="item">{item}</span>
+                    ))}
+                </dd>
+            </div>
+        ))
+    }
+</dl>
+
+<style>
+    .tiers {
+        margin: 2rem 0;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--bg-deep);
+        line-height: 1.5;
+    }
+    .tier {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+    }
+    .tier + .tier {
+        border-top: 1px solid var(--border);
+    }
+    dt {
+        display: grid;
+        place-items: center;
+        background: color-mix(in srgb, var(--accent) var(--strength), var(--elevated));
+        color: var(--text);
+        font-family: var(--font-mono), var(--font-sans);
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+    dt.top {
+        color: var(--bg-deep);
+    }
+    dt.small {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+    dd {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0.9rem 1rem;
+    }
+    .item {
+        padding: 0.35rem 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        font-size: 0.9rem;
+    }
+</style>

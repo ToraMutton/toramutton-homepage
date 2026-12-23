@@ -1,0 +1,165 @@
+---
+// 24日目の記事の先頭に置く、1年間のまとめカード。数字は data/wrapped2026.ts。
+import { devType, stats, topCommits } from "../../data/wrapped2026";
+
+const max = Math.max(...topCommits.map((item) => item.count));
+---
+
+<section class="wrapped" aria-label="ToraMutton Wrapped 2026">
+    <div class="head">
+        <span class="name">ToraMutton Wrapped</span>
+        <span class="year">2026</span>
+    </div>
+
+    <dl class="stats">
+        {
+            stats.map((item) => (
+                <div class="stat">
+                    <dt>{item.label}</dt>
+                    <dd class="value">
+                        {item.value}
+                        <span class="unit">{item.unit}</span>
+                    </dd>
+                    <dd class="note">{item.note}</dd>
+                </div>
+            ))
+        }
+    </dl>
+
+    <div class="lower">
+        <div class="panel">
+            <div class="panel-title">コミット数 TOP 5</div>
+            <ol class="ranking">
+                {
+                    topCommits.map((item, i) => (
+                        <li>
+                            <span class="rank">{i + 1}</span>
+                            <span class="work">{item.name}</span>
+                            <span class="count">{item.count}</span>
+                            <span class="bar" style={`--w: ${(item.count / max) * 100}%`} />
+                        </li>
+                    ))
+                }
+            </ol>
+        </div>
+        <div class="panel type">
+            <div class="panel-title">今年の開発タイプ</div>
+            <div class="type-name">{devType.name}</div>
+            <div class="type-alias">{devType.alias}</div>
+        </div>
+    </div>
+    <div class="caption">2026/12/23 時点</div>
+</section>
+
+<style>
+    .wrapped {
+        margin: 2rem 0;
+        padding: clamp(1.1rem, 4vw, 2rem);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--bg-deep);
+        line-height: 1.5;
+    }
+    .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0 1rem;
+        margin-bottom: 1.5rem;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: clamp(1.25rem, 4vw, 1.8rem);
+    }
+    .year {
+        color: var(--accent);
+    }
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem 1rem;
+        margin: 0;
+        padding: 1.25rem 0;
+        border-block: 1px solid var(--border);
+    }
+    dt,
+    .panel-title {
+        color: var(--text-muted);
+        font-size: 0.82rem;
+    }
+    dd {
+        margin: 0;
+    }
+    .value {
+        font-family: var(--font-mono);
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.4;
+        white-space: nowrap;
+    }
+    .unit {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        font-weight: 400;
+    }
+    .note {
+        color: var(--text-muted);
+        font-size: 0.78rem;
+    }
+    .lower {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+    .ranking {
+        display: grid;
+        gap: 0.7rem;
+        margin: 0.8rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+    .ranking li {
+        display: grid;
+        grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+        gap: 0.25rem 0;
+        margin: 0;
+        font-size: 0.92rem;
+    }
+    .rank,
+    .count {
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+    }
+    .bar {
+        grid-column: 2 / -1;
+        height: 4px;
+        width: var(--w);
+        border-radius: 2px;
+        background: var(--accent);
+    }
+    .caption {
+        margin-top: 1.25rem;
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        text-align: right;
+    }
+    .type-name {
+        margin-top: 0.8rem;
+        font-size: 1.7rem;
+        font-weight: 700;
+    }
+    .type-alias {
+        color: var(--accent);
+        font-size: 0.95rem;
+    }
+    @media (max-width: 720px) {
+        .stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .lower {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.5rem;
+        }
+    }
+</style>

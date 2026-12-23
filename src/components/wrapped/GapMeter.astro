@@ -1,0 +1,92 @@
+---
+// 開発時のテンションと現在の使用頻度を、上下 2 本の棒で見比べる。数字は data/wrapped2026.ts。
+import { gaps } from "../../data/wrapped2026";
+---
+
+<ul class="gaps">
+    {
+        gaps.map((item) => (
+            <li>
+                <div class="top">
+                    <span class="name">{item.name}</span>
+                    <span class="verdict">{item.verdict}</span>
+                </div>
+                <div class="row">
+                    <span class="label">テンション</span>
+                    <span class="track"><span class="fill hype" style={`width: ${item.hype}%`} /></span>
+                    <span class="num">{item.hype}%</span>
+                </div>
+                <div class="row">
+                    <span class="label">使用頻度</span>
+                    <span class="track"><span class="fill" style={`width: ${item.usage}%`} /></span>
+                    <span class="num">{item.usage}%</span>
+                </div>
+            </li>
+        ))
+    }
+</ul>
+
+<style>
+    .gaps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+        padding: 0;
+        list-style: none;
+        line-height: 1.5;
+    }
+    li {
+        margin: 0;
+        padding: 1.1rem 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--bg-deep);
+    }
+    .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0 0.8rem;
+        margin-bottom: 0.7rem;
+    }
+    .name {
+        font-weight: 700;
+    }
+    .verdict {
+        color: var(--accent);
+        font-size: 0.82rem;
+    }
+    .row {
+        display: grid;
+        grid-template-columns: 5.2rem minmax(0, 1fr) 3rem;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+    }
+    .num {
+        font-family: var(--font-mono);
+        text-align: right;
+    }
+    .track {
+        height: 8px;
+        overflow: hidden;
+        border-radius: 4px;
+        background: var(--elevated);
+    }
+    .fill {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+    }
+    .hype {
+        background: var(--text-muted);
+    }
+    @media (max-width: 720px) {
+        .gaps {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>
