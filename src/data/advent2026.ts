@@ -148,7 +148,11 @@ export const advent2026: AdventCalendar = {
     {
       day: 13,
       memo: "技術書を1冊書いて公開してみた話",
-      link: { type: "note", url: "https://note.com/toramutton/n/naf354617bc42", title: "技術書を1冊書いて公開してみた話" },
+      link: {
+        type: "note",
+        url: "https://note.com/toramutton/n/naf354617bc42",
+        title: "技術書を1冊書いて公開してみた話",
+      },
     },
     {
       day: 14,
@@ -218,7 +222,11 @@ export const advent2026: AdventCalendar = {
     {
       day: 23,
       memo: "2026年に買ってよかったもの",
-      link: { type: "note", url: "", title: "2026年に買ってよかったもの" },
+      link: {
+        type: "note",
+        url: "https://note.com/toramutton/n/n18cfe6b0b1e7",
+        title: "2026年に買ってよかったもの",
+      },
     },
     {
       day: 24,
