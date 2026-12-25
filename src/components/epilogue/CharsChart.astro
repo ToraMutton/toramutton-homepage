@@ -1,0 +1,354 @@
+---
+// Day 0〜25 の文字数を縦棒で並べるグラフ。数字は data/adventStats2026.ts。
+// 棒に触れると、上の欄がその記事の情報に変わる(初期表示は最長の記事)。
+// 触れなくても全部の数字を読めるように、下に折りたたみの表も置く。
+import {
+    average,
+    formatCount,
+    longest,
+    mainTotal,
+    manuscriptPages,
+    platformLabels,
+    posts,
+    total,
+} from "../../data/adventStats2026";
+
+const TICK = 2000;
+// 最長の棒の上に「最長」のラベルを置くぶん、少し余白を取る
+const scaleMax = longest.chars * 1.15;
+const ticks = Array.from({ length: Math.floor(scaleMax / TICK) + 1 }, (_, i) => i * TICK);
+const percent = (chars: number) => `${(chars / scaleMax) * 100}%`;
+
+const stats = [
+    { label: "記事数", value: formatCount(posts.length), unit: "本", note: "プロローグ込み" },
+    { label: "総文字数", value: formatCount(total), unit: "字", note: `本編だけだと ${formatCount(mainTotal)}字` },
+    { label: "平均", value: formatCount(average), unit: "字", note: "1本あたり" },
+    { label: "原稿用紙", value: formatCount(manuscriptPages), unit: "枚", note: "400字詰め換算" },
+];
+---
+
+<section class="chart" aria-label="記事別の文字数" data-chars-chart>
+    <dl class="stats">
+        {
+            stats.map((item) => (
+                <div>
+                    <dt>{item.label}</dt>
+                    <dd class="value">{item.value}<span class="unit">{item.unit}</span></dd>
+                    <dd class="note">{item.note}</dd>
+                </div>
+            ))
+        }
+    </dl>
+
+    <div class="readout">
+        <span class="meta">
+            <span data-out="day">Day {longest.day}</span> / <span data-out="platform">{platformLabels[longest.platform]}</span>
+        </span>
+        <span class="title" data-out="title">{longest.title}</span>
+        <span class="chars"><b data-out="chars">{formatCount(longest.chars)}</b> 字</span>
+    </div>
+
+    <div
+        class="plot"
+        role="img"
+        aria-label={`Day 0〜25 の文字数の棒グラフ。最長は Day ${longest.day} の ${formatCount(longest.chars)}字、平均は ${formatCount(average)}字。`}
+    >
+        {
+            ticks.map((tick) => (
+                <span class="tick" style={`bottom: ${percent(tick)}`}>
+                    <span>{formatCount(tick)}</span>
+                </span>
+            ))
+        }
+        <div class="bars" data-bars>
+            {
+                posts.map((post) => (
+                    <div
+                        class:list={["slot", { longest: post === longest }]}
+                        data-active={post === longest ? "" : undefined}
+                        data-day={`Day ${post.day}`}
+                        data-platform={platformLabels[post.platform]}
+                        data-title={post.title}
+                        data-chars={formatCount(post.chars)}
+                    >
+                        <span class="bar" style={`height: ${percent(post.chars)}`}>
+                            {post === longest && <span class="flag">最長 {formatCount(post.chars)}字</span>}
+                        </span>
+                        <span class:list={["day", { minor: post.day % 5 !== 0 }]}>{post.day}</span>
+                    </div>
+                ))
+            }
+        </div>
+        <span class="average" style={`bottom: ${percent(average)}`}></span>
+    </div>
+
+    <div class="caption">点線: 平均 {formatCount(average)}字 / 棒に触れると記事が出ます</div>
+
+    <details>
+        <summary>全{posts.length}本の文字数を表で見る</summary>
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>記事</th>
+                    <th>媒体</th>
+                    <th>文字数</th>
+                </tr>
+            </thead>
+            <tbody>
+                {
+                    posts.map((post) => (
+                        <tr>
+                            <td>{post.day}</td>
+                            <td>{post.title}</td>
+                            <td class="nowrap">{platformLabels[post.platform]}</td>
+                            <td class="number">{formatCount(post.chars)}</td>
+                        </tr>
+                    ))
+                }
+            </tbody>
+        </table>
+    </details>
+</section>
+
+<script>
+    // 棒は細いので、棒そのものではなくグラフ全体で受けて、横位置から記事を決める。
+    // 指で横になぞっても切り替わる(縦スクロールは touch-action: pan-y で残す)。
+    function bindCharsCharts() {
+        document.querySelectorAll<HTMLElement>("[data-chars-chart]").forEach((chart) => {
+            const bars = chart.querySelector<HTMLElement>("[data-bars]");
+            if (!bars) return;
+            const slots = [...bars.children] as HTMLElement[];
+            const initial = slots.find((slot) => slot.hasAttribute("data-active"));
+
+            const show = (next?: HTMLElement) => {
+                if (!next || next.hasAttribute("data-active")) return;
+                slots.forEach((slot) => slot.toggleAttribute("data-active", slot === next));
+                chart.querySelectorAll<HTMLElement>("[data-out]").forEach((out) => {
+                    out.textContent = next.dataset[out.dataset.out ?? ""] ?? "";
+                });
+            };
+            const pick = (event: PointerEvent) => {
+                const { left, width } = bars.getBoundingClientRect();
+                const index = Math.floor(((event.clientX - left) / width) * slots.length);
+                show(slots[Math.min(slots.length - 1, Math.max(0, index))]);
+            };
+
+            bars.addEventListener("pointerdown", pick);
+            bars.addEventListener("pointermove", pick);
+            // マウスが離れたら最長の記事に戻す。指の場合は読めるように残しておく
+            bars.addEventListener("pointerleave", (event) => {
+                if (event.pointerType === "mouse") show(initial);
+            });
+        });
+    }
+    document.addEventListener("astro:page-load", bindCharsCharts);
+</script>
+
+<style>
+    .chart {
+        margin: 2rem 0;
+        padding: clamp(1.1rem, 4vw, 2rem);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--bg-deep);
+        line-height: 1.5;
+    }
+
+    /* ---- 上の数字 ---- */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, auto);
+        justify-content: space-between;
+        gap: 1.25rem 1rem;
+        margin: 0;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border);
+    }
+    dt {
+        color: var(--text-muted);
+        font-size: 0.82rem;
+    }
+    dd {
+        margin: 0;
+    }
+    .value {
+        font-family: var(--font-mono);
+        font-size: 1.7rem;
+        font-weight: 700;
+        line-height: 1.4;
+        white-space: nowrap;
+    }
+    .unit {
+        margin-left: 0.3rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        font-weight: 400;
+    }
+    .note {
+        color: var(--text-muted);
+        font-size: 0.78rem;
+    }
+
+    /* ---- 選んでいる記事 ---- */
+    .readout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 0 1rem;
+        margin: 1.25rem 0 0.5rem;
+    }
+    .meta {
+        grid-column: 1 / -1;
+        color: var(--text-muted);
+        font-family: var(--font-mono), var(--font-sans);
+        font-size: 0.78rem;
+    }
+    .title {
+        overflow: hidden;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .chars {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+    }
+    .chars b {
+        font-family: var(--font-mono);
+        font-size: 1.15rem;
+    }
+
+    /* ---- グラフ ---- */
+    .plot {
+        --axis: 2.9rem;
+        position: relative;
+        height: 260px;
+        margin-bottom: 1.8rem;
+    }
+    .tick {
+        position: absolute;
+        right: 0;
+        left: var(--axis);
+        border-top: 1px solid var(--border);
+    }
+    .tick span {
+        position: absolute;
+        right: calc(100% + 0.5rem);
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        line-height: 1;
+        transform: translateY(-50%);
+    }
+    .bars {
+        position: absolute;
+        inset: 0 0 0 var(--axis);
+        display: grid;
+        grid-template-columns: repeat(26, minmax(0, 1fr));
+        touch-action: pan-y;
+    }
+    .slot {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+    .bar {
+        position: relative;
+        width: 70%;
+        max-width: 24px;
+        border-radius: 4px 4px 0 0;
+        background: color-mix(in srgb, var(--text-muted) 65%, var(--bg-deep));
+    }
+    .longest .bar {
+        background: var(--accent);
+    }
+    .slot[data-active]:not(.longest) .bar {
+        background: var(--text);
+    }
+    .flag {
+        position: absolute;
+        bottom: calc(100% + 0.35rem);
+        left: 50%;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+        transform: translateX(-50%);
+    }
+    .day {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        line-height: 1;
+    }
+    .slot[data-active] .day {
+        color: var(--text);
+        font-weight: 700;
+    }
+    .average {
+        position: absolute;
+        right: 0;
+        left: var(--axis);
+        border-top: 1.5px dashed var(--text);
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    .caption {
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        text-align: right;
+    }
+
+    /* ---- 表 ---- */
+    details {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+    }
+    summary {
+        width: fit-content;
+        color: var(--accent);
+        font-size: 0.88rem;
+        cursor: pointer;
+    }
+    .chart table {
+        margin: 1rem 0 0;
+        font-size: 0.85rem;
+    }
+    .nowrap {
+        white-space: nowrap;
+    }
+    .chart .number {
+        font-family: var(--font-mono);
+        text-align: right;
+    }
+
+    @media (max-width: 720px) {
+        .stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .plot {
+            --axis: 2.4rem;
+            height: 220px;
+        }
+        .tick span {
+            right: calc(100% + 0.35rem);
+            font-size: 0.62rem;
+        }
+        .bar {
+            border-radius: 2px 2px 0 0;
+        }
+        /* 1 本ぶんの幅に数字が入らないので、5 日おきに出す(選んでいる日は上の欄で分かる) */
+        .minor {
+            display: none;
+        }
+        .chart th,
+        .chart td {
+            padding: 0.45rem 0.55rem;
+        }
+    }
+</style>
