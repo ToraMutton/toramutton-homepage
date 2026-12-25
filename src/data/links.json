@@ -140,8 +140,13 @@
         "icon": null
     },
     {
-        "name": "muni3team",
+        "name": "むにさんちーむ",
         "url": "https://my-homepage-one-lyart.vercel.app/",
         "icon": "/favicons/muni3team.webp"
+    },
+    {
+        "name": "そらい",
+        "url": "https://sorai.dev/",
+        "icon": null
     }
 ]

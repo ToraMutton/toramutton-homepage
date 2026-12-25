@@ -1,0 +1,30 @@
+<svg viewBox="0 56 73 30" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        path { stroke: #36332f; }
+        @media (prefers-color-scheme: dark) {
+            path { stroke: #fffdf4; }
+        }
+    </style>
+    <path fill="none" stroke="#36332f" stroke-width="1.8" stroke-linecap="round"
+        d="M1 80 a6 7 90 0 1 8 -5 
+        a10 10 60 0 1 10 0 
+        m-5 -2 
+        a10 10 90 0 1 10 -6 
+        m-1 -0 
+        a15 11 90 0 1 15 -6 
+        m0 -1 
+        a10 10 45 0 1 15 1 
+        m-1 0 
+        a10 10 90 0 1 8 9 
+        m0 -1 
+        a5 7 90 1 1 9 10 
+        m1 -1 
+        a25 50 0 0 1 -15 3 
+        m1 0 
+        a15 10 0 0 1 -18 1 
+        m1 0
+        a 15 10 0 0 1 -18 1 
+        m1 0 
+        a15 10 0 0 1 -15 1 
+        a5 5 0 0 1 -6 -4" />
+</svg>
