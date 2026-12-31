@@ -61,7 +61,7 @@ export const works: Work[] = [
   {
     name: "ToraMutton's Homepage",
     description:
-      "Astro + Vercelで構築したこのサイトです。note/Zenn/Qiitaの記事をビルド時に取得し、GitHub ActionsからVercelを毎日自動リビルド。最近デザインも一新しました。",
+      "Astro + Vercelで構築したこのサイトです。note/Zenn/Qiitaの記事をビルド時に取得し、GitHub ActionsからVercelを毎日自動リビルド。",
     url: "https://toramutton.me",
     github: "https://github.com/ToraMutton/toramutton-homepage",
     tags: ["Astro", "TypeScript", "Vercel"],

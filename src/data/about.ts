@@ -165,14 +165,16 @@ export interface TimelineEntry {
 
 /** 資格以外の出来事。順不同でよい(下で日付順に並べる) */
 const EVENTS: TimelineEntry[] = [
+  { date: "2026.12.25", desc: "一人アドカレ2026 完走" },
+  { date: "2026.11.25", desc: "ホームページ v3 公開" },
   { date: "2026.09.25", desc: "コンピュータサイエンスプログラム 配属" },
   { date: "2026.09.12", desc: "ノートPCにArch Linuxを導入" },
   { date: "2026.08.14", desc: "デスクトップシェルをCaelestia Shellへ移行" },
-  { date: "2026.05.30", desc: "ホームページをターミナル風デザインに大改造" },
+  { date: "2026.05.30", desc: "ホームページ v2 公開" },
   { date: "2026.04.24", desc: "UEC Career Boot Festa 2026 のNOCに参加" },
   { date: "2026.02.15", desc: "自作PCにArch Linuxを導入" },
   { date: "2026.02.13", desc: "自作PCをビルド" },
-  { date: "2026.01.02", desc: "このホームページを開設" },
+  { date: "2026.01.02", desc: "ホームページ v1 公開" },
   { date: "2025.04.14", desc: "電気通信大学 MMA 入部" },
   { date: "2025.04.04", desc: "電気通信大学 入学" },
   { date: "2006.06.20", desc: "誕生" },

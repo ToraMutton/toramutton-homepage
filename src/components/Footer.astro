@@ -42,7 +42,8 @@ const buildTime = new Intl.DateTimeFormat("ja-JP", {
     minute: "2-digit",
     second: "2-digit",
 }).format(buildDate);
-const year = buildDate.getFullYear();
+// 年も JST で取る(getFullYear() はビルドサーバー(UTC)の年になり、元日の朝は前の年が出る)
+const year = buildDay.slice(0, 4);
 
 // ---- 上端の 16 進数の帯 ----
 // 2 行。それぞれ別の位置からバイト列を切り出す。
