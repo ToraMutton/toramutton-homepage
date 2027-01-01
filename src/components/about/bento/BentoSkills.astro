@@ -1,6 +1,6 @@
 ---
-// 技術スタックカード。トップの About セクションと同じ、厳選 16 個の単色アイコン。
-// PC 幅では全幅の帯になるので 16 × 1(横一列)、タブレットは 8 × 2、スマホは 4 × 4。
+// 技術スタックカード。トップの About セクションと同じ、厳選 20 個の単色アイコン。
+// PC・タブレットは 10 × 2、スマホは 4 × 5。
 // アイコンは SVG を mask にして currentColor で塗るので、テーマの色にそのまま追従する(中身は about.ts の FEATURED_SKILLS)。
 import { FEATURED_SKILLS } from "../../../data/about";
 import BentoCard from "./BentoCard.astro";
@@ -22,7 +22,7 @@ import BentoCard from "./BentoCard.astro";
 <style>
     .list {
         display: grid;
-        grid-template-columns: repeat(16, minmax(0, 1fr));
+        grid-template-columns: repeat(10, minmax(0, 1fr));
         align-content: center;
         flex: 1;
         gap: 1.1rem 0.25rem;
@@ -64,13 +64,6 @@ import BentoCard from "./BentoCard.astro";
         }
         .skill:hover .ico {
             transform: translateY(-3px);
-        }
-    }
-
-    /* 全幅の帯でなくなる幅(タブレット)では 8 × 2 */
-    @media (max-width: 1199px) {
-        .list {
-            grid-template-columns: repeat(8, minmax(0, 1fr));
         }
     }
 

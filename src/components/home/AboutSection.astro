@@ -5,7 +5,7 @@
 // 箱や枠線の代わりに、面の色の違いと細い斜線で区切ることで、情報を詰めても窮屈に見せない。
 //
 //   Row 1   [ ID  / 資格 + 経歴 ]    ← 左右の区切りが「/」
-//   Row 2   [   スキル 8 × 2     ]    ← 画面の端から端までの帯。Row 1 の上に重なる
+//   Row 2   [   スキル 10 × 2    ]    ← 画面の端から端までの帯。Row 1 の上に重なる
 //   Row 3   [ 趣味 \ 環境(写真) ]    ← 区切りが「\」(Row 1 と鏡写し)。Row 2 の上に重なる
 //
 // 斜めの作り方: 面の背景は ::before に分けて transform: skewX / skewY で傾ける(中身は傾けない)。
@@ -626,7 +626,7 @@ const ym = (d: string) => d.slice(0, 7);
 
     .skills {
         display: grid;
-        grid-template-columns: repeat(8, minmax(0, 1fr));
+        grid-template-columns: repeat(10, minmax(0, 1fr));
         gap: 1.6rem 0.5rem;
         margin: 0;
         padding: 0 1.5rem;

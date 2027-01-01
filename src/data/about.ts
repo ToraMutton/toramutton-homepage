@@ -20,7 +20,7 @@ export const PROFILE = {
 } as const;
 
 // =====================================================
-// スキル(厳選 16 個。熟練度は付けない)
+// スキル(厳選 20 個。熟練度は付けない)
 // =====================================================
 // アイコンは public/icons/skills/ の単色 SVG(Simple Icons / CC0。ROCm だけ public/icons/rocm.svg)。
 // 色は CSS の mask で塗るので、テーマの色にそのまま追従する。
@@ -32,10 +32,12 @@ export interface FeaturedSkill {
 
 const si = (file: string) => `/icons/skills/${file}.svg`;
 
-/** 並び順がそのまま画面の並び(8 × 2)。言語 → Web → 基盤 → ツール */
+/** 並び順がそのまま画面の並び(10 × 2)。言語 → Web → 基盤 → ツール */
 export const FEATURED_SKILLS: FeaturedSkill[] = [
   { name: "C", icon: si("c") },
+  { name: "C++", icon: si("cplusplus") },
   { name: "Rust", icon: si("rust") },
+  { name: "Python", icon: si("python") },
   { name: "Ruby", icon: si("ruby") },
   { name: "JavaScript", icon: si("javascript") },
   { name: "TypeScript", icon: si("typescript") },
@@ -46,9 +48,11 @@ export const FEATURED_SKILLS: FeaturedSkill[] = [
   { name: "Qt", icon: si("qt") },
   { name: "ROCm", icon: "/icons/rocm.svg" },
   { name: "Zed", icon: si("zedindustries") },
+  { name: "Docker", icon: si("docker") },
   { name: "Git", icon: si("git") },
   { name: "GitHub", icon: si("github") },
   { name: "LaTeX", icon: si("latex") },
+  { name: "Hyprland", icon: si("hyprland") },
   { name: "Arch Linux", icon: si("archlinux") },
 ];
 
