@@ -99,7 +99,7 @@ export const ENV_BLOCKS: EnvBlock[] = [
       { k: "cooler", v: "虎徹 MarkⅡ" },
       { k: "case", v: "MONTECH AIR 903 MAX" },
       { k: "psu", v: "玄人志向 80PLUS Platinum 600W" },
-      { k: "os", v: "Windows 11 Home & Arch Linux" },
+      { k: "os", v: "Windows 11 Pro & Arch Linux" },
     ],
     link: {
       cmd: "cd ./desktop && cat pc-build-2026.md",
