@@ -4,7 +4,7 @@
 // 5 つのブロック(ID / 資格 + 経歴 / スキル / 趣味 / 環境)を、同じ角度の「斜めの面」で区切って並べる。
 // 箱や枠線の代わりに、面の色の違いと細い斜線で区切ることで、情報を詰めても窮屈に見せない。
 //
-//   Row 1   [ ID  / 資格 + 経歴 ]    ← 左右の区切りが「/」
+//   Row 1   [ 資格 + ID / 経歴 ]    ← 左右の区切りが「/」
 //   Row 2   [   スキル 10 × 2    ]    ← 画面の端から端までの帯。Row 1 の上に重なる
 //   Row 3   [ 趣味 \ 環境(写真) ]    ← 区切りが「\」(Row 1 と鏡写し)。Row 2 の上に重なる
 //
@@ -22,7 +22,6 @@
 // スマホ幅では縦に積み、斜めは skewY のゆるい傾きだけにする(行ごとに向きを交互に)。
 import { Image } from "astro:assets";
 import { Award, Check, ChevronDown, Copy } from "lucide-astro";
-import faceImg from "../../assets/profile/toramutton.png";
 import pcImg from "../../assets/desktop/trapezium-8.webp";
 import {
     ENV_BLOCKS,
@@ -48,39 +47,27 @@ const pcSpecs = (["cpu", "gpu", "memory"] as const)
 const ym = (d: string) => d.slice(0, 7);
 ---
 
-<HomeSection id="about" index="03" title="About" caption="ToraMutton について">
+<HomeSection id="about" index="04" title="About" caption="ToraMutton について">
     <ViewAll slot="aside" href="/about" />
 
     <div slot="wide" class="about" data-about>
         <!-- ===== Row 1: ID / 資格 + 経歴 ===== -->
         <div class="row row-1">
-            <section class="panel p-id" aria-label="プロフィール" data-reveal>
-                <div class="id-top">
-                    <div class="face">
-                        <Image
-                            src={faceImg}
-                            width={288}
-                            height={288}
-                            alt="ToraMutton のアイコン(ひつじのイラスト)"
-                        />
-                    </div>
-                    <div class="who">
-                        <h3 class="who-name">{PROFILE.kana}</h3>
-                        <p class="who-sub">{PROFILE.kanji}<span aria-hidden="true"> · </span>{PROFILE.handle}</p>
-                    </div>
-                </div>
+            <section class="panel p-id" aria-label="資格とプロフィール" data-reveal>
+                <h3 class="label">Qualifications</h3>
+                <ul class="quals">
+                    {
+                        QUALIFICATIONS.map((q) => (
+                            <li class="qual">
+                                <Award size={15} strokeWidth={1.5} />
+                                <span>{q.name}</span>
+                                <time datetime={q.date.replaceAll(".", "-")}>{ym(q.date)}</time>
+                            </li>
+                        ))
+                    }
+                </ul>
 
                 <dl class="specs">
-                    <div>
-                        <dt>Univ</dt>
-                        <dd>
-                            {PROFILE.univ}
-                        </dd>
-                    </div>
-                    <div>
-                        <dt>Club</dt>
-                        <dd>{PROFILE.club}</dd>
-                    </div>
                     <div>
                         <dt>MBTI</dt>
                         <dd>{PROFILE.mbti}</dd>
@@ -100,20 +87,7 @@ const ym = (d: string) => d.slice(0, 7);
                 </dl>
             </section>
 
-            <section class="panel p-tl" aria-label="資格と経歴" data-reveal style="--i: 1">
-                <h3 class="label">Qualifications</h3>
-                <ul class="quals">
-                    {
-                        QUALIFICATIONS.map((q) => (
-                            <li class="qual">
-                                <Award size={15} strokeWidth={1.5} />
-                                <span>{q.name}</span>
-                                <time datetime={q.date.replaceAll(".", "-")}>{ym(q.date)}</time>
-                            </li>
-                        ))
-                    }
-                </ul>
-
+            <section class="panel p-tl" aria-label="経歴" data-reveal style="--i: 1">
                 <h3 class="label">Timeline</h3>
                 <div class="tl" data-ab-tl data-peek={TIMELINE_PEEK}>
                     <div class="tl-clip" data-ab-tl-clip>
@@ -323,51 +297,9 @@ const ym = (d: string) => d.slice(0, 7);
         color: var(--accent);
     }
 
-    /* ======== Row 1 左: ID ======== */
+    /* ======== Row 1 左: 資格 + ID ======== */
     .p-id {
         --panel: var(--surface);
-    }
-
-    .id-top {
-        display: flex;
-        align-items: center;
-        gap: 1.25rem;
-        margin-bottom: 1.75rem;
-    }
-
-    /* 顔: 丸く切り抜く。面の色で 6px の余白をつくって、その外側にアクセントの細いリングを描く */
-    .face {
-        flex: none;
-        width: 7.25rem;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        overflow: hidden;
-        box-shadow:
-            0 0 0 6px var(--panel),
-            0 0 0 7px var(--accent);
-    }
-
-    .face :global(img) {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .who-name {
-        margin: 0;
-        font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-        font-weight: 700;
-        line-height: 1.15;
-        letter-spacing: 0.04em;
-    }
-
-    .who-sub {
-        margin: 0.35rem 0 0;
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        letter-spacing: 0.06em;
-        color: var(--text-muted);
     }
 
     .specs {
@@ -458,7 +390,7 @@ const ym = (d: string) => d.slice(0, 7);
         outline-offset: 3px;
     }
 
-    /* ======== Row 1 右: 資格 + 経歴 ======== */
+    /* ======== Row 1 右: 経歴 ======== */
     .p-tl {
         --panel: var(--bg);
     }
@@ -853,14 +785,6 @@ const ym = (d: string) => d.slice(0, 7);
     }
 
     @media (max-width: 420px) {
-        .id-top {
-            gap: 1rem;
-        }
-
-        .face {
-            width: 6rem;
-        }
-
         .specs > div {
             grid-template-columns: 3.2rem minmax(0, 1fr);
         }

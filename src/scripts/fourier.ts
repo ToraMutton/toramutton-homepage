@@ -31,6 +31,8 @@ const coeffs = (f: (n: number) => number) =>
 export const WAVES: Record<string, Wave> = {
   // 基本波。きれいな正弦波(2 本で二重螺旋)
   top: { b: coeffs((n) => (n === 1 ? 1 : 0)), N: 1, damp: 0, travel: 1, label: "b₁ = 1" },
+  // 基本波に 2 倍の波を重ねたもの
+  profile: { b: coeffs((n) => (n === 1 ? 1 : n === 2 ? 0.5 : 0)), N: 2, damp: 0, travel: 1, label: "b₁ = 1, b₂ = ½" },
   // 矩形波。奇数次だけを 1/n で足す。角の手前に出るヒゲがギブス現象
   works: {
     b: coeffs((n) => (n % 2 === 1 ? 1 / n : 0)),

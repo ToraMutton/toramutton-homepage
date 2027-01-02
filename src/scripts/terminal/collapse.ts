@@ -122,7 +122,8 @@ export async function collapse(ctx: Ctx) {
     panel = document.createElement("div");
     panel.className = "tm-panic";
     panel.setAttribute("role", "alert");
-    document.body.append(panel);
+    // スマホの全画面(dialog)は body より手前に出るので、開いていればその中に足す
+    (ctx.root.closest("dialog[open]") ?? document.body).append(panel);
     requestAnimationFrame(() => panel?.classList.add("is-on"));
     const release = `${ageVersion(ctx.data.profile.birthday)}.0-toramutton`;
     const host = ctx.data.env[0]?.meta?.split(" : ")[0] ?? ctx.data.profile.handle;

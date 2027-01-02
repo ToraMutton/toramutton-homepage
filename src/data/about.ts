@@ -9,6 +9,11 @@ export const PROFILE = {
   handle: "toramutton",
   kana: "トラマト",
   kanji: "寅松",
+  /** 自己紹介。トップの Profile セクションに出す。1 要素が 1 段落 */
+  intro: [
+    "ネットワークやOS、高性能計算に興味がある大学生のトラマトです。",
+    "大学で計算機科学を学びながら、「これ欲しい！！」と思ったものを自作するのが好きです。",
+  ],
   /** 所属。トップの About とフッターで同じ表記を使う(入学年度 - プログラム) */
   univ: "UEC25 - Computer Science Program",
   club: "MMA",

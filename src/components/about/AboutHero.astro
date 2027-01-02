@@ -23,6 +23,8 @@
 import ScrollCue from "../ui/ScrollCue.astro";
 import SocialDock from "../ui/SocialDock.astro";
 import AboutTerminal from "./AboutTerminal.astro";
+import { X } from "lucide-astro";
+import { PROFILE } from "../../data/about";
 ---
 
 <div class="hero-track" data-about-track>
@@ -36,7 +38,18 @@ import AboutTerminal from "./AboutTerminal.astro";
              (ターミナルだけが自分で受け取る)。スマホでは、すりガラスのターミナルがアトラクタの上に重なる -->
         <div class="hero-left hero-fade">
             <h1 class="hero-title">About</h1>
-            <AboutTerminal />
+            <p class="hero-intro">
+                {PROFILE.intro.map((line) => <span>{line}</span>)}
+            </p>
+            <!-- スマホではターミナルを隠して、このボタンから全画面で開く -->
+            <button type="button" class="term-open" data-term-open aria-haspopup="dialog">$ ./terminal</button>
+            <!-- PC ではただの入れ物(display: contents)。スマホでは showModal() で全画面に出す -->
+            <dialog class="term-dialog" data-term-dialog aria-label="ミニターミナル">
+                <button type="button" class="term-close" data-term-close aria-label="ターミナルを閉じる">
+                    <X size={20} strokeWidth={1.5} />
+                </button>
+                <AboutTerminal />
+            </dialog>
         </div>
 
         <!-- HUD: ローレンツ方程式と、いま光の粒がいる位置。装飾なので読み上げない・ポインターも素通し -->
@@ -111,11 +124,33 @@ import AboutTerminal from "./AboutTerminal.astro";
         });
     }
 
+    // ---- スマホ: ターミナルを全画面で開く・閉じる。開いている間は後ろのページを動かさない ----
+    const wide = window.matchMedia("(min-width: 769px)");
+    const unlock = () => (document.documentElement.style.overflow = "");
+    const closeTerminal = () => document.querySelector<HTMLDialogElement>("[data-term-dialog]")?.close();
+
+    function bindTerminalDialog() {
+        const dialog = document.querySelector<HTMLDialogElement>("[data-term-dialog]");
+        const open = document.querySelector<HTMLButtonElement>("[data-term-open]");
+        if (!dialog || !open || dialog.dataset.bound) return;
+        dialog.dataset.bound = "1";
+        open.addEventListener("click", () => {
+            document.documentElement.style.overflow = "hidden";
+            dialog.showModal();
+        });
+        dialog.querySelector("[data-term-close]")?.addEventListener("click", closeTerminal);
+        dialog.addEventListener("close", unlock);
+    }
+    // PC 幅に広がったら閉じて、元の置き場所に戻す
+    wide.addEventListener("change", () => wide.matches && closeTerminal());
+
     document.addEventListener("astro:page-load", () => {
+        bindTerminalDialog();
         mountLorenz();
         bindScroll();
     });
     document.addEventListener("astro:before-swap", () => {
+        unlock();
         handle?.destroy();
         handle = null;
         cleanupScroll?.();
@@ -233,6 +268,31 @@ import AboutTerminal from "./AboutTerminal.astro";
         user-select: none;
     }
 
+    .hero-intro {
+        max-width: 40rem;
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: var(--text);
+        /* 背後のアトラクタの線と重なっても読めるように */
+        text-shadow: 0 0 8px var(--bg), 0 0 8px var(--bg);
+    }
+
+    .hero-intro span {
+        display: block;
+        word-break: auto-phrase;
+        text-wrap: balance;
+    }
+
+    .term-open,
+    .term-close {
+        display: none;
+    }
+
+    .term-dialog {
+        display: contents;
+    }
+
     /* ---- HUD(右上。ヘッダーの下) ----
        式は静かに、いま光の粒がいる位置だけが動く。数字の幅をそろえて、桁が変わっても揺れないようにする */
     .hud {
@@ -313,16 +373,73 @@ import AboutTerminal from "./AboutTerminal.astro";
         }
     }
 
-    /* スマホ(指): ターミナルの高さを、下の SNS アイコン(SocialDock: 下から 6.5rem、高さ 40px)の上までにする。
-       ターミナルの中はスクロールしないので、画面の高さに合わせて場所を決めておく */
-    @media (max-width: 768px) and (hover: none) and (pointer: coarse) {
-        .hero-left {
-            bottom: calc(6.5rem + 40px + 1.25rem + var(--toolbar, 0px));
+    /* スマホ: ターミナルはボタンで開く全画面にする */
+    @media (max-width: 768px) {
+        .term-open {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.75rem;
+            padding: 0 1.25rem;
+            border: 1px solid var(--accent);
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--bg-deep) 70%, transparent);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent);
+            cursor: pointer;
+            pointer-events: auto;
         }
-        .hero-left > :global([data-term]) {
+
+        .term-dialog,
+        .term-dialog:not([open]) {
+            display: none;
+        }
+
+        .term-dialog[open] {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            max-height: none;
+            margin: 0;
+            padding: 0.75rem;
+            border: 0;
+            background: var(--bg-deep);
+            color: var(--text);
+            overscroll-behavior: contain;
+            pointer-events: auto;
+        }
+
+        .term-close {
+            display: grid;
+            flex: none;
+            place-items: center;
+            align-self: flex-end;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            background: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .term-dialog > :global([data-term]) {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            width: 100%;
+            min-height: 0;
+        }
+
+        .term-dialog :global([data-term-body]) {
             flex: 1;
             min-height: 0;
-            height: auto;
+            max-height: none;
         }
     }
 </style>

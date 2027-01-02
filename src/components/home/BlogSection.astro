@@ -17,7 +17,7 @@ const showAdvent = showAdventLink();
 const posts = await getAllPosts();
 ---
 
-<HomeSection id="blog" index="02" title="Blog" caption="書いたもの">
+<HomeSection id="blog" index="03" title="Blog" caption="書いたもの">
     <div slot="aside" class="aside-links">
         {showAdvent && <ViewAll href={adventHref} label={adventLabel} accent />}
         <ViewAll href="/blog" />

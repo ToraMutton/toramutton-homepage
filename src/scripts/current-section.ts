@@ -9,7 +9,7 @@
 //  どのセクションも中央をまたがない位置へ飛んだときに通知が来ず、古い状態が残った)
 
 /** 上から順。"top" はヒーロー(要素は見ず、どのセクションも中央に届いていなければ top) */
-export const SECTION_IDS = ["top", "works", "blog", "about", "others"] as const;
+export const SECTION_IDS = ["top", "profile", "works", "blog", "about", "others"] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
 /** いま現在地になっているセクションの id を返す */

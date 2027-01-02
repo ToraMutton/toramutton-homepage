@@ -220,7 +220,8 @@ const termJson = JSON.stringify(termData).replace(/</g, "\\u003c");
 
     /* ---- 本体(出力が増えたらここだけがスクロールする) ---- */
     .term-body {
-        max-height: clamp(14rem, 52dvh, 26rem);
+        /* 上の紹介文のぶん(4rem)を引いた高さ */
+        max-height: clamp(12rem, calc(52dvh - 4rem), 26rem);
         padding: 1rem 1.15rem 0.9rem;
         overflow-y: auto;
         scrollbar-width: thin;

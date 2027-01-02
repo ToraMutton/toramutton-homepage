@@ -1,10 +1,11 @@
 ---
-// トップページ。1枚のストーリーとして、ヒーロー → Works → Blog → About → Others の順に縦に並べる。
+// トップページ。1枚のストーリーとして、ヒーロー → Profile → Works → Blog → About → Others の順に縦に並べる。
 // 見た目と動きは src/components/home/ の各部品が持ち、このファイルは並べるだけにする。
 export const prerender = true;
 import Layout from "../layouts/BaseLayout.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import Hero from "../components/home/Hero.astro";
+import ProfileSection from "../components/home/ProfileSection.astro";
 import WorksSection from "../components/home/WorksSection.astro";
 import BlogSection from "../components/home/BlogSection.astro";
 import AboutSection from "../components/home/AboutSection.astro";
@@ -15,6 +16,7 @@ import SectionRail from "../components/home/SectionRail.astro";
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION} width="bare">
     <Hero />
+    <ProfileSection />
     <WorksSection />
     <BlogSection />
     <AboutSection />
