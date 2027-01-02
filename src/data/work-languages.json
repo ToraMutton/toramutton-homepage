@@ -1,0 +1,122 @@
+{
+  "https://github.com/ToraMutton/toramutton-homepage": [
+    {
+      "name": "Astro",
+      "percent": 54.6
+    },
+    {
+      "name": "TypeScript",
+      "percent": 36.5
+    },
+    {
+      "name": "JavaScript",
+      "percent": 4.4
+    }
+  ],
+  "https://github.com/ToraMutton/dotfiles": [
+    {
+      "name": "Python",
+      "percent": 80.2
+    },
+    {
+      "name": "Shell",
+      "percent": 7.1
+    },
+    {
+      "name": "Lua",
+      "percent": 6.1
+    }
+  ],
+  "https://github.com/ToraMutton/caelestia-ai-usage": [
+    {
+      "name": "Python",
+      "percent": 57.5
+    },
+    {
+      "name": "QML",
+      "percent": 33.9
+    },
+    {
+      "name": "Shell",
+      "percent": 8.5
+    }
+  ],
+  "https://github.com/ToraMutton/artoram": [
+    {
+      "name": "TypeScript",
+      "percent": 95.3
+    },
+    {
+      "name": "CSS",
+      "percent": 3.5
+    },
+    {
+      "name": "JavaScript",
+      "percent": 0.6
+    }
+  ],
+  "https://github.com/ToraMutton/minecraft-skin-editor": [
+    {
+      "name": "TypeScript",
+      "percent": 96.2
+    },
+    {
+      "name": "CSS",
+      "percent": 3.7
+    },
+    {
+      "name": "JavaScript",
+      "percent": 0.1
+    }
+  ],
+  "https://github.com/ToraMutton/ba-bg-ruby": [
+    {
+      "name": "Ruby",
+      "percent": 100
+    }
+  ],
+  "https://github.com/ToraMutton/windows-dotfiles": [
+    {
+      "name": "JavaScript",
+      "percent": 55.1
+    },
+    {
+      "name": "CSS",
+      "percent": 38.9
+    },
+    {
+      "name": "HTML",
+      "percent": 6
+    }
+  ],
+  "https://github.com/ToraMutton/fxtwitter-bot": [
+    {
+      "name": "Rust",
+      "percent": 99.4
+    },
+    {
+      "name": "Dockerfile",
+      "percent": 0.6
+    }
+  ],
+  "https://github.com/ToraMutton/classroom-pdf-saver": [
+    {
+      "name": "JavaScript",
+      "percent": 80.1
+    },
+    {
+      "name": "HTML",
+      "percent": 10.2
+    },
+    {
+      "name": "CSS",
+      "percent": 9.8
+    }
+  ],
+  "https://github.com/ToraMutton/local-ai-rocm": [
+    {
+      "name": "Shell",
+      "percent": 100
+    }
+  ]
+}

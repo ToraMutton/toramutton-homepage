@@ -8,10 +8,15 @@
 import { Image } from "astro:assets";
 import { ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-astro";
 import { works } from "../../data/works";
+import workLanguages from "../../data/work-languages.json";
 import HomeSection from "./HomeSection.astro";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const total = works.length;
+
+// 言語の割合(npm run languages で更新)。リポジトリがない作品には出さない
+const languagesOf = (url?: string) =>
+    (url && (workLanguages as Record<string, { name: string; percent: number }[]>)[url]) || [];
 ---
 
 <HomeSection id="works" index="01" title="Works" caption="つくったもの" afterHero>
@@ -67,6 +72,22 @@ const total = works.length;
                                         ))}
                                     </ul>
                                     <p class="card-desc">{work.description}</p>
+                                    {languagesOf(work.github).length > 0 && (
+                                        <div class="card-lang">
+                                            <div class="lang-bar" aria-hidden="true">
+                                                {languagesOf(work.github).map((l) => (
+                                                    <span style={`width:${l.percent}%`} />
+                                                ))}
+                                            </div>
+                                            <ul aria-label="言語の割合">
+                                                {languagesOf(work.github).map((l) => (
+                                                    <li>
+                                                        {l.name} <b>{Math.round(l.percent)}%</b>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
                                     {(work.url || work.github) && (
                                         <div class="card-links">
                                             {work.url && (
@@ -179,7 +200,8 @@ const total = works.length;
     /* ---- カード列 ---- */
     .works-wide {
         --card-w: clamp(260px, 80vw, 360px);
-        --card-h: calc(var(--card-w) * 1.34);
+        /* 狭い画面でも、説明文と言語の割合が入る高さは確保する */
+        --card-h: max(calc(var(--card-w) * 1.34), 29.5rem);
         margin-top: -1.25rem;
     }
 
@@ -369,8 +391,69 @@ const total = works.length;
         font-size: 0.82rem;
         line-height: 1.7;
         color: var(--text-muted);
-        -webkit-line-clamp: 3;
+        -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
+    }
+
+    /* ---- 言語の割合 ---- */
+    /* 色は増やさず、1〜3 位をアクセントの濃淡で塗る。残りの言語は下地のまま */
+    .card-lang {
+        display: grid;
+        gap: 0.3rem;
+    }
+
+    .lang-bar {
+        display: flex;
+        gap: 2px;
+        height: 4px;
+        overflow: hidden;
+        border-radius: 4px;
+        background: var(--border);
+    }
+
+    .card-lang li:nth-child(1),
+    .lang-bar span:nth-child(1) {
+        --lang: var(--accent);
+    }
+    .card-lang li:nth-child(2),
+    .lang-bar span:nth-child(2) {
+        --lang: color-mix(in srgb, var(--accent) 55%, var(--surface));
+    }
+    .card-lang li:nth-child(3),
+    .lang-bar span:nth-child(3) {
+        --lang: color-mix(in srgb, var(--text) 35%, var(--surface));
+    }
+
+    .lang-bar span {
+        background: var(--lang);
+    }
+
+    .card-lang ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.15rem 0.7rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        white-space: nowrap;
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        color: var(--text-muted);
+    }
+
+    .card-lang li::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 0.3rem;
+        border-radius: 50%;
+        background: var(--lang);
+    }
+
+    .card-lang b {
+        font-weight: 500;
+        color: var(--text);
     }
 
     .card-links {

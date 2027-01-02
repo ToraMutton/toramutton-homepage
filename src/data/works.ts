@@ -61,7 +61,7 @@ export const works: Work[] = [
   {
     name: "ToraMutton's Homepage",
     description:
-      "Astro + Vercelで構築したこのサイトです。note/Zenn/Qiitaの記事をビルド時に取得し、GitHub ActionsからVercelを毎日自動リビルド。",
+      "このサイトです。外部の記事も集めて、毎日自動でリビルドしています。",
     url: "https://toramutton.me",
     github: "https://github.com/ToraMutton/toramutton-homepage",
     tags: ["Astro", "TypeScript", "Vercel"],
@@ -74,7 +74,7 @@ export const works: Work[] = [
   {
     name: "Arch Linux Dotfiles",
     description:
-      "HyprlandとCaelestia Shellを中心に構築したArch Linuxのdotfiles。Hyprlandの設定はLuaで分割管理し、GNU Stowでホームディレクトリへ展開しています。",
+      "HyprlandとCaelestia Shellで組んだ、Arch Linuxの設定一式。",
     tags: ["Linux", "Hyprland", "Caelestia"],
     icon: Terminal,
     year: "2026",
@@ -87,7 +87,7 @@ export const works: Work[] = [
   {
     name: "caelestia-ai-usage",
     description:
-      "ClaudeとOpenAI（Codex）のサブスクリプション利用枠をCaelestia Shellのバーに表示するウィジェット。各CLIの公式な経路から取得するので、プロンプトを送らず利用枠も消費しません。",
+      "AIの利用枠を、枠を消費せずにバーへ表示するウィジェット。",
     tags: ["Python", "QML", "Caelestia"],
     icon: Gauge,
     year: "2026",
@@ -101,7 +101,7 @@ export const works: Work[] = [
   {
     name: "はじめてのホームページ制作ガイド",
     description:
-      "Zennで公開している無料の本。Astro + Vercelでゼロから自分のホームページを公開するまでを、環境構築からデプロイまで一冊で辿れるようにまとめました。これを読んで作ってくれたサイトがLinksにも並んでいます。",
+      "環境構築から公開まで、一冊で辿れるZennの無料の本。",
     url: "https://zenn.dev/toramutton/books/homepage-guide",
     tags: ["Astro", "Vercel", "Zenn"],
     icon: BookOpen,
@@ -114,7 +114,7 @@ export const works: Work[] = [
   {
     name: "ArToram",
     description:
-      "20種類の描画アルゴリズムを備えた幾何学アートジェネレーター。数式パラメータや配色をリアルタイムで調整し、FHD・WQHD・4Kなどの高解像度画像として保存できます。",
+      "20種類の描画アルゴリズムを持つ、幾何学アートジェネレーター。",
     tags: ["TypeScript", "Canvas API", "React"],
     icon: Shapes,
     year: "2026",
@@ -127,7 +127,7 @@ export const works: Work[] = [
   {
     name: "Vextra",
     description:
-      "ブラウザ上で完結するMinecraftスキンエディター。Three.jsによるリアルタイム3Dプレビューとピクセル単位のペイント機能、オートセーブ機能付き。",
+      "3Dプレビュー付きの、ブラウザで動くMinecraftスキンエディター。",
     tags: ["TypeScript", "Three.js", "React"],
     icon: Gamepad2,
     year: "2026",
@@ -140,7 +140,7 @@ export const works: Work[] = [
   {
     name: "ba-bg-ruby",
     description:
-      "ブルーアーカイブ風の背景をRubyだけで描くジェネレーター。gemを一切使わず、多角形・楕円・グラデーションを自前で計算してPPM画像を直接出力します。星と雲の配置は実行するたびにランダムに変わります。",
+      "ブルアカ風の背景を、gemなしのRubyだけで描くジェネレーター。",
     tags: ["Ruby", "Generative Art", "Blue Archive"],
     icon: Sparkles,
     year: "2026",
@@ -153,7 +153,7 @@ export const works: Work[] = [
   {
     name: "Windows11 Dotfiles",
     description:
-      "GlazeWMとzebarを用いた、タイル型ウィンドウマネージャ環境のWindows11用設定ファイル。Reactを用いたバーカスタマイズが可能です。",
+      "GlazeWMとZebarで組んだ、タイル型環境の設定ファイル。",
     tags: ["GlazeWM", "Zebar", "React"],
     icon: LayoutGrid,
     year: "2026",
@@ -167,7 +167,7 @@ export const works: Work[] = [
   {
     name: "fxtwitter-bot",
     description:
-      "Rust製の動画保存用discord-bot。ツイートのリンクを送るだけで、正規表現を用いて保存可能なリンクに書き換えます。",
+      "ツイートのリンクを保存しやすい形に直す、Rust製のDiscord bot。",
     tags: ["fly.io", "Rust", "Docker"],
     icon: FileVideo,
     year: "2026",
@@ -181,7 +181,7 @@ export const works: Work[] = [
   {
     name: "Classroom-PDF-Saver",
     description:
-      "Google ClassroomのPDF保存を時短させるChrome拡張機能です。わざわざ新しいタブで開く必要なし！",
+      "ClassroomのPDF保存を、ワンクリックで済ませるChrome拡張。",
     tags: ["JavaScript", "拡張機能"],
     icon: Chrome,
     year: "2026",
@@ -193,7 +193,7 @@ export const works: Work[] = [
   {
     name: "TORANOI",
     description:
-      "AMD Radeon RX 9060 XT 16GBとROCmを活用し、Ollamaを中心としたローカルLLM環境と独自チャットUIを構築するプロジェクト。",
+      "RadeonとROCmで、ローカルLLM環境と自作チャットUIを作る計画。",
     tags: ["Python", "ROCm", "LLM"],
     icon: Cpu,
     year: "2026",

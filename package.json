@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "favicons": "node scripts/fetch-favicons.mjs",
+    "languages": "node scripts/fetch-languages.mjs",
     "icon": "node scripts/site-icon.mjs",
     "ascii": "node scripts/ascii-avatar.mjs"
   },
